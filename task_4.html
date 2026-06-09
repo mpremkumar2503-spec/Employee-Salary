@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document</title>
+</head>
+<body>
+
+    <h2>Employee Salary Bonus Calculator</h2>
+
+    <input type="text" id="empName" placeholder="Employee Name"><br>
+
+    <input type="number" id="salary" placeholder="Salary"><br>
+
+    <button onclick="calculateBonus()">Calculate</button>
+
+    <div id="result"></div>
+
+    <script>
+        function calculateBonus() {
+            let name = document.getElementById("empName").value;
+            let salary = Number(document.getElementById("salary").value);
+
+            let bonus;
+
+            if (salary > 30000) {
+                bonus = 5000;
+            } else if (salary > 20000) {
+                bonus = 3000;
+            } else {
+                bonus = 1000;
+            }
+
+            let finalSalary = salary + bonus;
+
+            document.getElementById("result").innerHTML =
+                "Employee Name: " + name + "<br>" +
+                "Bonus: ₹" + bonus + "<br>" +
+                "Final Salary: ₹" + finalSalary;
+        }
+    </script>
+
+</body>
+</html>
